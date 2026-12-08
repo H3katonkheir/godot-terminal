@@ -52,7 +52,7 @@ jobs:
 
   package:
     needs: build
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -61,10 +61,7 @@ jobs:
           merge-multiple: true
       - name: Assemble addon
         run: |
-          bin=addons/editor_terminal/bin
-          cp artifacts/*.dll artifacts/*.so $bin/
-          lipo -create artifacts/libeditor_terminal.macos.arm64.dylib artifacts/libeditor_terminal.macos.x86_64.dylib \
-            -output $bin/libeditor_terminal.macos.dylib
+          cp artifacts/* addons/editor_terminal/bin/
           zip -r editor-terminal.zip addons/editor_terminal LICENSE README.md
       - uses: actions/upload-artifact@v4
         with:

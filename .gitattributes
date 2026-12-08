@@ -11,3 +11,4 @@
 /project.godot export-ignore
 /.gitattributes export-ignore
 /.gitignore export-ignore
+/docs export-ignore

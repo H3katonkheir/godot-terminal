@@ -3,6 +3,8 @@
 A real terminal inside the Godot editor: a **Terminal** dock, next to Output,
 running your shell in the project folder.
 
+![The Terminal dock in the Godot editor](docs/screenshot-editor.png)
+
 - Real terminal emulation, from [alacritty_terminal](https://crates.io/crates/alacritty_terminal)
   (Alacritty's emulator), with ConPTY on Windows and a PTY on macOS and
   Linux. Full-screen programs work: Claude Code, vim, htop, lazygit, ...
@@ -22,17 +24,20 @@ running your shell in the project folder.
 
 ## Install
 
-1. Copy `addons/editor_terminal` into your project's `addons` folder.
+1. Get the addon, one of:
+   - **AssetLib / Asset Store** in the editor: search for *Editor Terminal*.
+   - The `editor-terminal.zip` from the
+     [latest release](https://github.com/H3katonkheir/godot-terminal/releases/latest):
+     copy its `addons/editor_terminal` into your project's `addons` folder.
 2. **Project > Project Settings > Plugins**: enable **Editor Terminal**.
 3. Open the **Terminal** tab in the bottom panel, or press **Ctrl+`**.
 
 Requires Godot 4.4 or later. On Godot 4.6+ the Terminal is a dock you can move
 to any slot or float; on older versions it is a bottom-panel tab.
 
-The repository includes the Windows x86_64 library. Release zips (built by
-`.github/workflows/build.yml`) add Linux x86_64/arm64 and macOS universal
-libraries. Tested on Windows x86_64 with Godot 4.7; macOS and Linux build
-but are untested.
+Libraries are included for Windows x86_64, Linux x86_64/arm64 and macOS
+(arm64, x86_64). Tested on Windows x86_64 with Godot 4.7; the macOS and Linux
+builds come from CI and are untested.
 
 ## Using it
 

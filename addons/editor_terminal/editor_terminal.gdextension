@@ -10,4 +10,5 @@ reloadable = true
 windows.editor.x86_64 = "res://addons/editor_terminal/bin/editor_terminal.windows.x86_64.dll"
 linux.editor.x86_64 = "res://addons/editor_terminal/bin/libeditor_terminal.linux.x86_64.so"
 linux.editor.arm64 = "res://addons/editor_terminal/bin/libeditor_terminal.linux.arm64.so"
-macos.editor = "res://addons/editor_terminal/bin/libeditor_terminal.macos.dylib"
+macos.editor.arm64 = "res://addons/editor_terminal/bin/libeditor_terminal.macos.arm64.dylib"
+macos.editor.x86_64 = "res://addons/editor_terminal/bin/libeditor_terminal.macos.x86_64.dylib"
