@@ -1,0 +1,13 @@
+[configuration]
+
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.4
+reloadable = true
+
+[libraries]
+
+; Editor-only: no library matches an export template, so games never ship it.
+windows.editor.x86_64 = "res://addons/editor_terminal/bin/editor_terminal.windows.x86_64.dll"
+linux.editor.x86_64 = "res://addons/editor_terminal/bin/libeditor_terminal.linux.x86_64.so"
+linux.editor.arm64 = "res://addons/editor_terminal/bin/libeditor_terminal.linux.arm64.so"
+macos.editor = "res://addons/editor_terminal/bin/libeditor_terminal.macos.dylib"

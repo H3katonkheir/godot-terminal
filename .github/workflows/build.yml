@@ -1,0 +1,77 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            file: editor_terminal.dll
+            out: editor_terminal.windows.x86_64.dll
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            file: libeditor_terminal.so
+            out: libeditor_terminal.linux.x86_64.so
+          - os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+            file: libeditor_terminal.so
+            out: libeditor_terminal.linux.arm64.so
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            file: libeditor_terminal.dylib
+            out: libeditor_terminal.macos.arm64.dylib
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            file: libeditor_terminal.dylib
+            out: libeditor_terminal.macos.x86_64.dylib
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build
+        working-directory: rust
+        run: cargo build --release --target ${{ matrix.target }}
+      - name: Rename
+        shell: bash
+        run: |
+          mkdir -p out
+          cp rust/target/${{ matrix.target }}/release/${{ matrix.file }} out/${{ matrix.out }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.out }}
+          path: out/${{ matrix.out }}
+
+  package:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Assemble addon
+        run: |
+          bin=addons/editor_terminal/bin
+          cp artifacts/*.dll artifacts/*.so $bin/
+          lipo -create artifacts/libeditor_terminal.macos.arm64.dylib artifacts/libeditor_terminal.macos.x86_64.dylib \
+            -output $bin/libeditor_terminal.macos.dylib
+          zip -r editor-terminal.zip addons/editor_terminal LICENSE README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editor-terminal
+          path: editor-terminal.zip
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: editor-terminal.zip

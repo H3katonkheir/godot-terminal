@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.dll binary
+*.so binary
+*.dylib binary
+
+# Asset Library installs from the repository zip: ship only the addon.
+/.github export-ignore
+/rust export-ignore
+/tests export-ignore
+/tools export-ignore
+/project.godot export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore

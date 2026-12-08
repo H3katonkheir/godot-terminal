@@ -1,0 +1,4 @@
+rust/target/
+# Godot copies reloadable libraries before loading them.
+addons/editor_terminal/bin/~*
+.godot/
