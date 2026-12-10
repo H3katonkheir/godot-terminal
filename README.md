@@ -1,7 +1,7 @@
 # Godot Editor Terminal
 
-A real terminal inside the Godot editor: a **Terminal** dock, next to Output,
-running your shell in the project folder.
+Your shell, docked in the Godot editor: a **Terminal** dock, next to Output,
+running in the project folder.
 
 ![The Terminal dock in the Godot editor](docs/screenshot-editor.png)
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- LICENSE and README now ship inside `addons/editor_terminal/`, so the
+  downloaded zip has nothing at its root besides `addons/`.
+
 ## 0.1.0
 
 - Terminal dock (bottom panel by default; movable on Godot 4.6+), Ctrl+` to toggle.

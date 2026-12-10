@@ -65,7 +65,7 @@ jobs:
       - name: Assemble addon
         run: |
           cp artifacts/* addons/editor_terminal/bin/
-          zip -r editor-terminal.zip addons/editor_terminal LICENSE README.md
+          zip -r editor-terminal.zip addons/editor_terminal
       - uses: actions/upload-artifact@v4
         with:
           name: editor-terminal
